@@ -147,6 +147,124 @@ h1, h2 { font-family: "Fraunces", Georgia, serif; }
   pointer-events: none;
 }
 
+/* ---------- Promedio de reseñas en cada tarjeta ---------- */
+.promedio-resenas {
+  margin: 0 0 .6rem;
+  color: var(--dorado);
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+/* ---------- Reseñas de lectores ---------- */
+.resenas {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+}
+.resenas h2 { font-size: 1.7rem; margin-bottom: .5rem; }
+.resenas-intro { color: var(--tinta-suave); }
+.resenas-aviso { color: var(--tinta-suave); font-style: italic; }
+
+#form-resena {
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 10px rgba(43, 33, 24, .06);
+  margin-bottom: 1.5rem;
+}
+#form-resena .campo {
+  display: block;
+  margin-bottom: 1rem;
+}
+#form-resena .campo > span,
+#form-resena legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: .3rem;
+}
+#form-resena select,
+#form-resena input[type="text"],
+#form-resena textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--tinta);
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: .55rem .7rem;
+}
+#form-resena textarea { resize: vertical; }
+.estrellas-campo { border: none; padding: 0; margin: 0 0 1rem; }
+.estrellas-campo legend { padding: 0; }
+/* Las estrellas van en orden 5→1 en el código y se voltean
+   con row-reverse: así, al marcar una, se iluminan esa y
+   todas las de su izquierda. */
+.estrellas-input {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: .15rem;
+}
+.estrellas-input input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.estrellas-input label {
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--borde);
+  cursor: pointer;
+}
+.estrellas-input label:hover,
+.estrellas-input label:hover ~ label,
+.estrellas-input input:checked ~ label { color: var(--dorado); }
+.estrellas-input input:focus-visible + label {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+/* Campo trampa contra robots: fuera de la vista. */
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.boton-enviar-resena {
+  background: var(--verde);
+  color: #fff;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  padding: .65rem 1.3rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.boton-enviar-resena:hover { background: var(--verde-claro); }
+#resena-aviso { margin: .8rem 0 0; color: var(--verde); font-weight: 600; }
+
+.resena-resumen {
+  color: var(--dorado);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.lista-resenas { display: grid; gap: 1rem; }
+.resena-tarjeta {
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(43, 33, 24, .06);
+}
+.resena-cabecera { margin: 0 0 .4rem; color: var(--tinta-suave); font-size: .9rem; }
+.resena-estrellas { color: var(--dorado); font-size: 1.05rem; }
+.resena-texto { margin: 0 0 .4rem; }
+.resena-firma { margin: 0; color: var(--tinta-suave); font-style: italic; }
+
 /* ---------- Sobre el autor ---------- */
 .sobre-mi {
   max-width: 44rem;

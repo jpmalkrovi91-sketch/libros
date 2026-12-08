@@ -45,6 +45,7 @@
       <img src="portadas/monstruo.jpg" alt="Portada de El Monstruo de Santiago">
       <h2>El Monstruo de Santiago</h2>
       <p class="genero">Novela · 2024</p>
+      <p class="promedio-resenas" data-promedio-libro="monstruo" hidden></p>
       <p class="descripcion">En las calles de la mística y nevada Santiago de Querétaro, una serie de eventos sobrenaturales y crímenes inexplicables ha desatado el pánico entre sus habitantes. La ciudad, conocida por su rica historia y hermosura colonial, se convierte en el escenario de una lucha entre fuerzas ancestrales y contemporáneas.</p>
       <button class="boton-sinopsis" type="button" aria-expanded="false">Ver sinopsis completa</button>
       <div class="sinopsis-resto" hidden>
@@ -60,6 +61,7 @@
       <img src="portadas/conin.jpg" alt="Portada de Los secretos del Conín">
       <h2>Los secretos del Conín</h2>
       <p class="genero">Crónica · Crónicas de los testigos silenciosos</p>
+      <p class="promedio-resenas" data-promedio-libro="conin" hidden></p>
       <p class="descripcion">¿Y si las piedras del acueducto pudieran hablar? ¿Qué nos diría el río que hoy fluye herido, o la montaña que vio morir estrellas antes que hombres? En Los secretos del Conín, Juan Pablo Malkrovi nos entrega una crónica vibrante y desgarradora de Querétaro, narrada no por los héroes de bronce, sino por sus testigos más antiguos y olvidados.</p>
       <button class="boton-sinopsis" type="button" aria-expanded="false">Ver sinopsis completa</button>
       <div class="sinopsis-resto" hidden>
@@ -72,6 +74,7 @@
       <img src="portadas/diosas.jpg" alt="Portada de Un mundo entre Diosas y Bestias">
       <h2>Un mundo entre Diosas y Bestias</h2>
       <p class="genero">Poemario</p>
+      <p class="promedio-resenas" data-promedio-libro="diosas" hidden></p>
       <p class="descripcion">¿Qué hay detrás de una pantalla cuando el mundo exterior se desgaja en la más amarga melancolía?</p>
       <button class="boton-sinopsis" type="button" aria-expanded="false">Ver sinopsis completa</button>
       <div class="sinopsis-resto" hidden>
@@ -86,6 +89,7 @@
       <img src="portadas/dias.jpg" alt="Portada de Los días olvidados por el tiempo">
       <h2>Los días olvidados por el tiempo</h2>
       <p class="genero">Poesía · 2025</p>
+      <p class="promedio-resenas" data-promedio-libro="dias" hidden></p>
       <p class="descripcion">Es una colección de textos poéticos que explora los territorios más íntimos y universales de la experiencia humana a través de 100 composiciones breves, concebidas para ser leídas una por día o según el ritmo que dicte la intuición del lector. Juan Pablo Malkrovi construye un mosaico emocional que transita entre el deseo y la pérdida, la fortaleza y la vulnerabilidad, lo cotidiano y lo trascendente.</p>
       <button class="boton-sinopsis" type="button" aria-expanded="false">Ver sinopsis completa</button>
       <div class="sinopsis-resto" hidden>
@@ -97,6 +101,73 @@
       <a class="boton-descarga" href="Los_dias_olvidados_por_el_tiempo.pdf" download>Descargar PDF gratis</a>
     </article>
 
+  </section>
+
+  <!-- ============================================================
+       RESEÑAS DE LECTORES
+       Las reseñas viven en un servicio aparte (un Worker de
+       Cloudflare) porque este sitio es estático. Cada reseña
+       nueva queda «pendiente» hasta que el autor la aprueba
+       desde su página de moderación; aquí solo se muestran
+       las aprobadas. La lógica está en resenas.js.
+       ============================================================ -->
+  <section class="resenas" aria-label="Reseñas de lectores">
+    <h2>Reseñas de lectores</h2>
+    <p class="resenas-intro">¿Leíste alguno de mis libros? Cuéntame qué te dejó. Tu reseña aparecerá aquí en cuanto la lea y la apruebe.</p>
+
+    <div id="resenas-contenido">
+      <form id="form-resena">
+        <label class="campo">
+          <span>Libro</span>
+          <select id="resena-libro" required>
+            <option value="monstruo">El Monstruo de Santiago</option>
+            <option value="conin">Los secretos del Conín</option>
+            <option value="diosas">Un mundo entre Diosas y Bestias</option>
+            <option value="dias">Los días olvidados por el tiempo</option>
+          </select>
+        </label>
+
+        <fieldset class="campo estrellas-campo">
+          <legend>Tu calificación</legend>
+          <div class="estrellas-input">
+            <input type="radio" id="estrella-5" name="estrellas" value="5" required>
+            <label for="estrella-5" aria-label="5 estrellas" title="5 estrellas">★</label>
+            <input type="radio" id="estrella-4" name="estrellas" value="4">
+            <label for="estrella-4" aria-label="4 estrellas" title="4 estrellas">★</label>
+            <input type="radio" id="estrella-3" name="estrellas" value="3">
+            <label for="estrella-3" aria-label="3 estrellas" title="3 estrellas">★</label>
+            <input type="radio" id="estrella-2" name="estrellas" value="2">
+            <label for="estrella-2" aria-label="2 estrellas" title="2 estrellas">★</label>
+            <input type="radio" id="estrella-1" name="estrellas" value="1">
+            <label for="estrella-1" aria-label="1 estrella" title="1 estrella">★</label>
+          </div>
+        </fieldset>
+
+        <label class="campo">
+          <span>Tu nombre</span>
+          <input id="resena-nombre" type="text" maxlength="60" required autocomplete="name">
+        </label>
+
+        <label class="campo">
+          <span>Tu reseña</span>
+          <textarea id="resena-texto" rows="4" maxlength="1000" required></textarea>
+        </label>
+
+        <!-- Campo trampa contra robots: invisible para las personas. -->
+        <label class="trampa" aria-hidden="true">
+          <span>Sitio web</span>
+          <input id="resena-web" type="text" tabindex="-1" autocomplete="off">
+        </label>
+
+        <button class="boton-enviar-resena" type="submit">Enviar reseña</button>
+        <p id="resena-aviso" role="status"></p>
+      </form>
+
+      <p id="resena-resumen-libro" class="resena-resumen"></p>
+      <div id="lista-resenas" class="lista-resenas"></div>
+    </div>
+
+    <p id="resenas-no-disponible" class="resenas-aviso" hidden>Las reseñas no están disponibles por el momento.</p>
   </section>
 
   <section class="sobre-mi" aria-label="Sobre el autor">
@@ -125,5 +196,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="resenas.js"></script>
 </body>
 </html>
