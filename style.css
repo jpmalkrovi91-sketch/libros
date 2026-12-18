@@ -342,7 +342,7 @@ h1, h2 { font-family: "Fraunces", Georgia, serif; }
 .cancion-autor::before { content: " — "; }
 .album-creditos { list-style: none; padding: 0; }
 .album-creditos li { margin-bottom: .35rem; }
-.album-botones { margin: 1.25rem 0; }
+.album-botones { margin: 1.25rem 0; display: flex; flex-wrap: wrap; gap: .7rem; }
 .album-flac { padding-left: 1.4rem; }
 .album-flac li { margin-bottom: .45rem; }
 .album-flac a { color: var(--verde); font-weight: 600; }
